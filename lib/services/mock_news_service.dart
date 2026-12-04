@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:news_app/models/article.dart';
 import 'package:news_app/services/news_service.dart';
@@ -93,15 +92,10 @@ class MockNewsService implements NewsService {
         return <Article>[];
 
       case MockState.success:
-        // Membaca file JSON dari cache, file lokal (saat test), atau asset bundle
+        // Membaca file JSON dari cache atau asset bundle (kompatibel dengan Web/Chrome)
         if (_cachedJson == null) {
-          final file = File(assetPath);
-          if (file.existsSync()) {
-            _cachedJson = file.readAsStringSync();
-          } else {
-            final activeBundle = bundle ?? rootBundle;
-            _cachedJson = await activeBundle.loadString(assetPath);
-          }
+          final activeBundle = bundle ?? rootBundle;
+          _cachedJson = await activeBundle.loadString(assetPath);
         }
         final jsonString = _cachedJson!;
 

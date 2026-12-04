@@ -88,7 +88,7 @@ class DetailScreen extends StatelessWidget {
                           horizontal: AppTheme.spacing8,
                           vertical: AppTheme.spacing8 / 2,
                         ),
-                        decoration: BoxDecoration(
+                        decoration: const BoxDecoration(
                           color: AppTheme.primaryContainerColor,
                           borderRadius: AppTheme.borderRadius8,
                         ),

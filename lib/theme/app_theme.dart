@@ -152,7 +152,7 @@ class AppTheme {
         centerTitle: false,
         titleTextStyle: titleStyle,
       ),
-      cardTheme: const CardThemeData(
+      cardTheme: const CardTheme(
         color: surfaceColor,
         elevation: 0,
         shape: RoundedRectangleBorder(

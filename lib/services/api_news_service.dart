@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 import 'package:http/http.dart' as http;
 import '../models/article.dart';
 import 'news_exception.dart';
@@ -81,20 +80,28 @@ class ApiNewsService implements NewsService {
       return items
           .map((item) => Article.fromJson(item as Map<String, dynamic>))
           .toList();
-    } on SocketException {
-      throw const NewsException(
-        'Tidak ada koneksi internet. Periksa koneksi jaringan Anda.',
-      );
     } on TimeoutException {
       throw const NewsException(
         'Waktu koneksi habis. Server terlalu lama merespons. Coba lagi nanti.',
       );
-    } on http.ClientException {
+    } on http.ClientException catch (e) {
+      // Menangani error koneksi jaringan (termasuk SocketException di mobile/desktop maupun error jaringan di Web)
+      if (e.message.contains('SocketException') ||
+          e.toString().contains('SocketException')) {
+        throw const NewsException(
+          'Tidak ada koneksi internet. Periksa koneksi jaringan Anda.',
+        );
+      }
       throw const NewsException(
         'Gagal menghubungi server berita. Periksa jaringan internet Anda.',
       );
     } catch (e) {
       if (e is NewsException) rethrow;
+      if (e.toString().contains('SocketException')) {
+        throw const NewsException(
+          'Tidak ada koneksi internet. Periksa koneksi jaringan Anda.',
+        );
+      }
       throw NewsException('Terjadi kesalahan saat memuat berita: $e');
     }
   }

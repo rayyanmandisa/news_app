@@ -13,7 +13,7 @@ import 'package:news_app/widgets/state_views.dart';
 ///
 /// Fitur yang didukung sesuai PRD:
 /// 1. Kolom pencarian berita berbasis kata kunci.
-/// 2. Chip filter kategori (Semua, Teknologi, Bisnis, Olahraga, Sains).
+/// 2. Chipfilter kategori (Semua, Teknologi, Bisnis, Olahraga, Sains).
 /// 3. Penanganan 4 status jaringan ([NewsStatus.loading], [NewsStatus.sukses],
 ///    [NewsStatus.error], [NewsStatus.kosong]).
 /// 4. Pull-to-refresh untuk memuat ulang daftar artikel.
